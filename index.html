@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShoeHub — Responsive Bootstrap Shoe Store</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root{--brand:#111827;--accent:#0ea5e9;--accent-2:#22c55e}
+    body{background:#f8fafc;color:#0f172a}
+    .navbar-brand{font-weight:800;letter-spacing:.5px}
+    .hero{background:linear-gradient( to bottom right, rgba(14,165,233,.08), rgba(34,197,94,.08) ), url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat; min-height: 60vh;}
+    .hero .overlay{background:rgba(255,255,255,.75)}
+    .category-pill input{display:none}
+    .category-pill label{cursor:pointer}
+    .category-pill input:checked + label{background:#0ea5e9;color:#fff;border-color:#0ea5e9}
+    .card-img-top{aspect-ratio: 4/3; object-fit: cover}
+    .rating{color:#f59e0b}
+    .shadow-smooth{box-shadow: 0 10px 25px rgba(2,6,23,.08)}
+    .list-group-item .qty{min-width: 2.25rem; text-align:center}
+    .price{font-weight:700}
+    footer a{color:inherit;opacity:.8}
+    footer a:hover{opacity:1}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <i class="bi bi-bag-check-fill text-primary"></i>
+        <span>ShoeHub</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#shop">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <form class="d-flex gap-2 my-2 my-lg-0" role="search">
+          <input id="searchInput" class="form-control" type="search" placeholder="Search shoes…" aria-label="Search" />
+          <button class="btn btn-outline-primary" type="button" id="btnSearch"><i class="bi bi-search"></i></button>
+        </form>
+        <button class="btn btn-primary ms-lg-3 position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-controls="cart">
+          <i class="bi bi-cart3 me-1"></i> Cart
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero d-flex align-items-center">
+    <div class="overlay w-100 py-5">
+      <div class="container py-5">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <h1 class="display-4 fw-bold">Step Into Style & Comfort</h1>
+            <p class="lead mb-4">Discover trending sneakers, running shoes, and formal footwear. Free shipping over $50 and 30‑day returns.</p>
+            <div class="d-flex gap-2">
+              <a href="#shop" class="btn btn-primary btn-lg"><i class="bi bi-bag"></i> Shop Now</a>
+              <a href="#features" class="btn btn-outline-secondary btn-lg"><i class="bi bi-lightning"></i> Why ShoeHub</a>
+            </div>
+          </div>
+          <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="bg-white rounded-4 p-3 shadow-smooth">
+              <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="Featured sneakers" class="w-100 h-100 object-fit-cover"/>
+              </div>
+              <div class="d-flex align-items-center justify-content-between mt-3">
+                <span class="fw-semibold">New Arrivals</span>
+                <a href="#shop" class="link-primary">Browse all <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES + SORT -->
+  <section id="shop" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
+        <div class="d-flex flex-wrap gap-2" id="categoryPills">
+          <!-- Category pills rendered by JS -->
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <label class="text-nowrap">:</label>
+          <select id="sortSelect" class="form-select">
+            <option value="pop"></option>
+            <option value="price-asc"></option>
+            <option value="price-desc"></option>
+            <option value="name"></option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PRODUCTS GRID -->
+      <div id="productsGrid" class="row g-4">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <div class="text-center mt-4">
+        <button id="loadMore" class="btn btn-outline-primary d-none">Load more</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- REVIEWS -->
+  <section id="reviews" class="py-5">
+    <div class="container">
+      <div class="row text-center mb-4">
+        <h2 class="fw-bold">Customer love</h2>
+        <p class="text-secondary">Real feedback from our happy customers.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 shadow-smooth">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2"><span class="rating"></span><small class="text-secondary">(5/5)</small></div>
+              <p>“Super comfy runners. Wore them all day without any soreness. Delivery was quick too!”</p>
+              <div class="d-flex align-items-center gap-2">
+                <img src="https://i.pravatar.cc/40?img=5" class="rounded-circle" alt="avatar"/>
+                <div><strong>Ayesha</strong><br><small class="text-secondary">Lahore</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-smooth">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2"><span class="rating"></span><small class="text-secondary">(5/5)</small></div>
+              <p>“Great style for the price. The size chart was accurate and the fit is perfect.”</p>
+              <div class="d-flex align-items-center gap-2">
+                <img src="https://i.pravatar.cc/40?img=12" class="rounded-circle" alt="avatar"/>
+                <div><strong>Imran</strong><br><small class="text-secondary">Karachi</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-smooth">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2"><span class="rating"></span><small class="text-secondary">(4/5)</small></div>
+              <p>“I love the leather loafers. Look premium and feel durable. Will buy again.”</p>
+              <div class="d-flex align-items-center gap-2">
+                <img src="https://i.pravatar.cc/40?img=32" class="rounded-circle" alt="avatar"/>
+                <div><strong>Sara</strong><br><small class="text-secondary">Islamabad</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER / CONTACT -->
+  <section id="contact" class="py-5 bg-white border-top">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h3 class="fw-bold mb-2">Get 10% off your first order</h3>
+          <p class="text-secondary">Join our newsletter for exclusive deals and early access to new drops.</p>
+        </div>
+        <!-- <div class="col-lg-5">
+          <form class="row gy-2" onsubmit="event.preventDefault(); showToast('You\'re subscribed! 🚀'); this.reset();">
+            <div class="col-12">
+              <input type="email" required class="form-control form-control-lg" placeholder="Enter your email" />
+            </div> -->
+            <div class="col-12 d-grid">
+              <button class="btn btn-lg btn-primary" type="submit"><i class="bi bi-envelope"></i> Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5 class="fw-bold">ShoeHub</h5>
+          <p class="text-secondary">Quality footwear for every step. Designed for comfort, built for style.</p>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="fw-semibold">Shop</h6>
+          <ul class="list-unstyled">
+            <li><a href="#shop" class="text-decoration-none">Men</a></li>
+            <li><a href="#shop" class="text-decoration-none">Women</a></li>
+            <li><a href="#shop" class="text-decoration-none">Kids</a></li>
+            <li><a href="#shop" class="text-decoration-none">Sale</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="fw-semibold">Support</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-decoration-none">Shipping</a></li>
+            <li><a href="#" class="text-decoration-none">Returns</a></li>
+            <li><a href="#" class="text-decoration-none">Payments</a></li>
+            <li><a href="#" class="text-decoration-none">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="fw-semibold">Follow us</h6>
+          <div class="d-flex gap-3 fs-4">
+            <a href="#" aria-label="facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="tiktok"><i class="bi bi-tiktok"></i></a>
+            <a href="#" aria-label="twitter"><i class="bi bi-twitter-x"></i></a>
+          </div>
+          <div class="small text-secondary mt-3">© <span id="year"></span> ShoeHub. All rights reserved.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART OFFCANVAS -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cart" aria-labelledby="cartLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="cartLabel"><i class="bi bi-cart3 me-2"></i>Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <ul class="list-group list-group-flush flex-grow-1" id="cartItems"></ul>
+      <div class="border-top pt-3 mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <strong>Subtotal</strong>
+          <strong id="cartSubtotal">$0.00</strong>
+        </div>
+        <button class="btn btn-success w-100" onclick="checkout()"><i class="bi bi-credit-card"></i> Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal fade" id="quickView" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="quickViewTitle">Product</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4 align-items-start">
+            <div class="col-md-6">
+              <img id="quickViewImg" class="img-fluid rounded" alt="product" />
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex align-items-center gap-2 mb-2"><span class="rating" id="quickViewRating">★★★★★</span><small id="quickViewReviews" class="text-secondary"></small></div>
+              <p id="quickViewDesc" class="text-secondary"></p>
+              <div class="h4" id="quickViewPrice"></div>
+              <div class="d-flex gap-2 mt-3">
+                <button class="btn btn-primary" id="quickViewAdd"><i class="bi bi-bag-plus"></i> Add to cart</button>
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Action completed.</div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS + Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // --- DATA ---
+    const CATEGORIES = ["All", "Sneakers", "Running", "Casual", "Formal", "Kids"];
+
+    const PRODUCTS = [
+      {id:1, name:"AirFlow Runner", price:69.99, category:"Running", rating:4.8, reviews:128, img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop", desc:"Lightweight mesh upper with cushioned sole for long runs."},
+      {id:2, name:"StreetFlex Sneaker", price:59.50, category:"Sneakers", rating:4.6, reviews:86, img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=1200&auto=format&fit=crop", desc:"Everyday sneakers with a streetwear vibe and durable outsole."},
+      {id:3, name:"Classic Leather Loafer", price:84.00, category:"Formal", rating:4.5, reviews:64, img:"https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?q=80&w=1200&auto=format&fit=crop", desc:"Premium leather loafers for sharp office looks and events."},
+      {id:4, name:"CloudStep Runner", price:72.00, category:"Running", rating:4.7, reviews:112, img:"https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=1200&auto=format&fit=crop", desc:"Breathable knit and responsive cushioning for extra bounce."},
+      {id:5, name:"Urban Canvas Low", price:39.99, category:"Casual", rating:4.3, reviews:51, img:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?q=80&w=1200&auto=format&fit=crop", desc:"Minimal canvas shoes, perfect for everyday casual wear."},
+      {id:6, name:"Monochrome High", price:62.00, category:"Sneakers", rating:4.4, reviews:77, img:"https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop", desc:"High‑top sneakers with padded collar and classic silhouette."},
+      {id:7, name:"Pebble Oxford", price:92.00, category:"Formal", rating:4.6, reviews:41, img:"data:image/jpeg;base64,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", desc:"Elegant oxford with pebbled leather and memory foam insole."},
+      {id:8, name:"Weekend Slip‑Ons", price:34.99, category:"Casual", rating:4.2, reviews:39, img:"https://images.unsplash.com/photo-1617191519105-8f97036bb490?q=80&w=1200&auto=format&fit=crop", desc:"Easy slip‑ons for quick errands and relaxed weekends."},
+      {id:9, name:"Mini Kicks", price:28.00, category:"Kids", rating:4.5, reviews:25, img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop", desc:"Cute and sturdy sneakers for kids with reinforced toe."},
+      {id:10, name:"CourtPro Sneaker", price:64.00, category:"Sneakers", rating:4.5, reviews:58, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWo1qFWRKe-CH226xwJoI6T9JOTl5O7MreOA&s", desc:"Court‑inspired style with cushioned midsole for daily comfort."},
+      {id:11, name:"Suede Chukka", price:79.00, category:"Casual", rating:4.4, reviews:30, img:"https://images.unsplash.com/photo-1504829857797-ddff29c27927?q=80&w=1200&auto=format&fit=crop", desc:"Soft suede upper with versatile chukka boot design."},
+      {id:12, name:"Tiny Runners", price:31.50, category:"Kids", rating:4.3, reviews:18, img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1200&auto=format&fit=crop", desc:"Light and flexible—made for playground adventures."}
+    ];
+
+    // --- RENDER HELPERS ---
+    const productsGrid = document.getElementById('productsGrid');
+    const categoryPills = document.getElementById('categoryPills');
+    const sortSelect = document.getElementById('sortSelect');
+    const searchInput = document.getElementById('searchInput');
+    const btnSearch = document.getElementById('btnSearch');
+
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+
+    const PAGE_SIZE = 8;
+    let currentCategory = 'All';
+    let currentPage = 1;
+
+    function formatPrice(n){return `$${n.toFixed(2)}`}
+
+    function makeStars(r){
+      const full = Math.floor(r);
+      const half = r - full >= 0.5;
+      return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half?1:0));
+    }
+
+    function renderCategories(){
+      categoryPills.innerHTML = CATEGORIES.map((c, idx)=>{
+        const id = `cat-${idx}`;
+        const checked = c === currentCategory ? 'checked' : '';
+        return `<div class="category-pill">
+          <input type="radio" name="cat" id="${id}" ${checked} value="${c}">
+          <label class="btn btn-outline-secondary btn-sm rounded-pill" for="${id}">${c}</label>
+        </div>`;
+      }).join('');
+
+      categoryPills.querySelectorAll('input[name=cat]').forEach(inp=>{
+        inp.addEventListener('change', ()=>{
+          currentCategory = inp.value; currentPage = 1; renderProducts();
+        })
+      })
+    }
+
+    function filteredAndSorted(){
+      const term = searchInput.value.trim().toLowerCase();
+      let list = PRODUCTS.filter(p => (currentCategory==='All' || p.category===currentCategory) && (!term || p.name.toLowerCase().includes(term)));
+      switch (sortSelect.value){
+        case 'price-asc': list.sort((a,b)=>a.price-b.price); break;
+        case 'price-desc': list.sort((a,b)=>b.price-a.price); break;
+        case 'name': list.sort((a,b)=>a.name.localeCompare(b.name)); break;
+        default: list.sort((a,b)=>b.rating - a.rating); // popularity proxy
+      }
+      return list;
+    }
+
+    function renderProducts(){
+      const list = filteredAndSorted();
+      const start = 0; // show up to PAGE_SIZE * currentPage
+      const end = PAGE_SIZE * currentPage;
+      const pageItems = list.slice(start, end);
+
+      productsGrid.innerHTML = pageItems.map(p=> cardTemplate(p)).join('');
+      document.getElementById('loadMore').classList.toggle('d-none', end >= list.length);
+
+      // Hook up buttons
+      productsGrid.querySelectorAll('[data-action="add"]').forEach(btn=>{
+        btn.addEventListener('click', ()=> addToCart(parseInt(btn.dataset.id)) )
+      });
+      productsGrid.querySelectorAll('[data-action="quick"]').forEach(btn=>{
+        btn.addEventListener('click', ()=> openQuickView(parseInt(btn.dataset.id)) )
+      });
+    }
+
+    function cardTemplate(p){
+      return `<div class="col-12 col-sm-6 col-lg-3">
+        <div class="card h-100 shadow-smooth">
+          <img src="${p.img}" class="card-img-top" alt="${p.name}">
+          <div class="card-body d-flex flex-column">
+            <h6 class="card-title">${p.name}</h6>
+            <div class="small text-secondary">${p.category}</div>
+            <div class="d-flex align-items-center gap-2 mt-1">
+              <span class="rating small">${makeStars(p.rating)}</span>
+              <small class="text-secondary">(${p.reviews})</small>
+            </div>
+            <div class="mt-auto d-flex align-items-center justify-content-between">
+              <div class="price h5 mb-0">${formatPrice(p.price)}</div>
+              <div class="btn-group">
+                <button class="btn btn-outline-primary" data-action="quick" data-id="${p.id}" data-bs-toggle="modal" data-bs-target="#quickView" title="Quick view"><i class="bi bi-eye"></i></button>
+                <button class="btn btn-primary" data-action="add" data-id="${p.id}"><i class="bi bi-bag-plus"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`
+    }
+
+    // --- CART LOGIC ---
+    const cart = new Map(); // id -> {product, qty}
+
+    function addToCart(id, qty=1){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      const current = cart.get(id) || { product:p, qty:0 };
+      current.qty += qty; cart.set(id, current);
+      renderCart();
+      showToast(`${p.name} added to cart.`);
+    }
+
+    function removeFromCart(id){
+      cart.delete(id); renderCart();
+    }
+
+    function changeQty(id, delta){
+      const item = cart.get(id); if(!item) return;
+      item.qty += delta; if(item.qty<=0) cart.delete(id);
+      renderCart();
+    }
+
+    function renderCart(){
+      let subtotal = 0; let count = 0;
+      cartItemsEl.innerHTML = '';
+      cart.forEach(({product, qty})=>{
+        subtotal += product.price*qty; count += qty;
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex align-items-center gap-3';
+        li.innerHTML = `
+          <img src="${product.img}" class="rounded" style="width:56px;height:56px;object-fit:cover" alt="${product.name}">
+          <div class="flex-grow-1">
+            <div class="fw-semibold">${product.name}</div>
+            <div class="text-secondary small">${formatPrice(product.price)}</div>
+          </div>
+          <div class="d-flex align-items-center gap-1">
+            <button class="btn btn-sm btn-outline-secondary" aria-label="decrease" onclick="changeQty(${product.id}, -1)">−</button>
+            <span class="qty">${qty}</span>
+            <button class="btn btn-sm btn-outline-secondary" aria-label="increase" onclick="changeQty(${product.id}, 1)">+</button>
+          </div>
+          <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeFromCart(${product.id})" aria-label="remove"><i class="bi bi-trash"></i></button>
+        `;
+        cartItemsEl.appendChild(li);
+      });
+      cartSubtotal.textContent = formatPrice(subtotal);
+      cartCount.textContent = count;
+    }
+
+    function openQuickView(id){
+      const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+      document.getElementById('quickViewTitle').textContent = p.name;
+      document.getElementById('quickViewImg').src = p.img;
+      document.getElementById('quickViewImg').alt = p.name;
+      document.getElementById('quickViewDesc').textContent = p.desc;
+      document.getElementById('quickViewPrice').textContent = formatPrice(p.price);
+      document.getElementById('quickViewRating').textContent = makeStars(p.rating);
+      document.getElementById('quickViewReviews').textContent = `(${p.reviews} reviews)`;
+      const btn = document.getElementById('quickViewAdd');
+      btn.onclick = ()=> addToCart(p.id);
+    }
+
+    function checkout(){
+      if(cart.size===0){ showToast('Your cart is empty.'); return; }
+      showToast('Checkout successful! 🎉 (Demo)');
+      cart.clear(); renderCart();
+      const offcanvas = bootstrap.Offcanvas.getOrCreateInstance('#cart');
+      offcanvas.hide();
+    }
+
+    // --- UTIL ---
+    function showToast(msg){
+      document.getElementById('toastBody').textContent = msg;
+      const t = bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast'));
+      t.show();
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Listeners
+    sortSelect.addEventListener('change', ()=>{ currentPage = 1; renderProducts(); });
+    btnSearch.addEventListener('click', ()=>{ currentPage = 1; renderProducts(); });
+    searchInput.addEventListener('keyup', (e)=>{ if(e.key==='Enter'){ currentPage = 1; renderProducts(); }});
+    document.getElementById('loadMore').addEventListener('click', ()=>{ currentPage++; renderProducts(); });
+
+    // Init
+    renderCategories();
+    renderProducts();
+  </script>
+</body>
+</html>
+
+<script src="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK" crossorigin="anonymous"></script>
+
+
+
+      
+</div>
+</body>
+</html>
